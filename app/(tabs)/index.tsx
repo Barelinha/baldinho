@@ -1,40 +1,32 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import Bucket from '../../src/components/Bucket';
 
 export default function HomeScreen() {
-  const [alturaAgua, setAlturaAgua] = useState(0); // Começa com o balde vazio
-  const limite = 200; // Limite máximo de altura da água em pixels
-
-  const encher = () => {
-    if (alturaAgua < limite) {
-      setAlturaAgua((prev) => Math.min(prev + 20, limite));
-    }
-  };
-
-  const esvaziar = () => {
-    setAlturaAgua(0);
-  };
+  const [waterLevel, setWaterLevel] = useState(0);
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Encher o Balde</Text>
-      
-      {/* Desenho do Balde */}
-      <View style={styles.balde}>
-        <View style={[styles.agua, { height: alturaAgua }]} />
+
+      <View style={styles.bucketContainer}>
+        <Bucket x={0} y={0} waterLevel={waterLevel} />
       </View>
 
-      <Text style={styles.status}>
-        {alturaAgua >= limite ? 'Balde Cheio! 🪣' : `Nível: ${alturaAgua}px`}
-      </Text>
+      <Text style={styles.levelText}>Nível: {waterLevel}px</Text>
 
-      {/* Botões de Ação */}
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={encher}>
+        <TouchableOpacity 
+          style={styles.fillButton} 
+          onPress={() => setWaterLevel((prev) => Math.min(prev + 20, 150))}
+        >
           <Text style={styles.buttonText}>Encher Água</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={[styles.button, styles.buttonReset]} onPress={esvaziar}>
+        <TouchableOpacity 
+          style={styles.emptyButton} 
+          onPress={() => setWaterLevel(0)}
+        >
           <Text style={styles.buttonText}>Esvaziar</Text>
         </TouchableOpacity>
       </View>
@@ -45,52 +37,46 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: '#F5F5F5',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    justifyContent: 'center',
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
     marginBottom: 20,
+    color: '#000',
   },
-  balde: {
-    width: 150,
-    height: 200,
-    borderWidth: 4,
-    borderColor: '#333',
-    borderTopWidth: 0,
-    borderBottomLeftRadius: 15,
-    borderBottomRightRadius: 15,
-    backgroundColor: '#e0e0e0',
-    justifyContent: 'flex-end',
-    overflow: 'hidden',
+  bucketContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 10,
   },
-  agua: {
-    backgroundColor: '#00aaff',
-    width: '100%',
-  },
-  status: {
+  levelText: {
     fontSize: 18,
-    marginVertical: 15,
     fontWeight: '600',
+    marginVertical: 15,
+    color: '#000',
   },
   buttonContainer: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 12,
   },
-  button: {
+  fillButton: {
     backgroundColor: '#007AFF',
     paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 8,
   },
-  buttonReset: {
+  emptyButton: {
     backgroundColor: '#FF3B30',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 16,
+    color: '#FFF',
     fontWeight: 'bold',
+    fontSize: 16,
   },
 });
