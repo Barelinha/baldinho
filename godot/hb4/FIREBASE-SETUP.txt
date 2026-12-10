@@ -1,0 +1,49 @@
+HAPPY BALDINHO - CONFIGURAR O FIREBASE (5 minutos)
+
+1) Criar o projeto
+   - Acesse https://console.firebase.google.com e entre com sua conta Google.
+   - "Adicionar projeto" -> de um nome (ex: happy-baldinho) -> pode desativar o Google Analytics -> Criar.
+
+2) Ligar o login por email
+   - Menu "Build / Criacao" -> Authentication -> "Vamos comecar".
+   - Aba "Metodo de login" -> Email/senha -> ative -> Salvar.
+
+3) Criar o banco de dados
+   - Menu "Build" -> Realtime Database -> "Criar banco de dados".
+   - Escolha a regiao -> "Iniciar no modo bloqueado" -> Ativar.
+   - Copie a URL que aparece no topo da tela de Dados, parecida com:
+       https://happy-baldinho-default-rtdb.firebaseio.com
+     (em outras regioes: https://NOME-default-rtdb.REGIAO.firebasedatabase.app)
+
+4) Colar as regras de seguranca
+   - Realtime Database -> aba "Regras" -> apague tudo, cole o texto abaixo e clique em "Publicar":
+
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "ranking": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    }
+  }
+}
+
+   (Cada jogador so le/escreve o proprio progresso; o ranking e publico para leitura.)
+
+5) Pegar a chave da API
+   - Engrenagem (Configuracoes do projeto) -> aba "Geral" -> "Chave de API da Web" (Web API Key).
+
+6) Colocar no jogo
+   - Abra o arquivo api.gd no Godot e troque no topo:
+       var api_key = "COLE_AQUI_A_WEB_API_KEY"      -> sua chave
+       var db_url  = "COLE_AQUI_A_URL_DO_REALTIME_DATABASE" -> a URL do passo 3
+   - Salve (Ctrl+S) e aperte play.
+
+Obs.: o login dura 1 hora; depois disso, saia da conta e entre de novo.
